@@ -30,7 +30,8 @@ def create_app(llm: Optional[BaseLLM] = None, settings: Optional[Settings] = Non
     retriever = Retriever(passages)
     if llm is None and use_default_llm:
         llm = buat_llm(settings)
-    agen = Agen(llm, retriever, sumber, max_steps=settings.max_steps)
+    agen = Agen(llm, retriever, sumber, max_steps=settings.max_steps,
+                agentik=settings.agentik)
     agen_terbatas = Agen(None, retriever, sumber, max_steps=settings.max_steps)   # tanpa LLM (biaya nol)
     store = SessionStore()
     limiter_menit = RateLimiter(settings.rate_limit_per_min, 60)

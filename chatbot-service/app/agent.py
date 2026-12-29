@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
+from .agentik import jalankan_agen, perbarui_profil
 from .llm import BaseLLM, LLMError
 from .pengetahuan import (
     LUAR_TOPIK,
@@ -109,7 +110,9 @@ class HasilAgen:
 
 
 class Agen:
-    def __init__(self, llm: Optional[BaseLLM], retriever, sumber: Dict[int, dict], max_steps: int = 6):
+    def __init__(self, llm: Optional[BaseLLM], retriever, sumber: Dict[int, dict], max_steps: int = 6,
+                 agentik: bool = False):
+        self.max_steps, self.agentik = max_steps, agentik
         self.llm, self.retriever, self.sumber = llm, retriever, sumber
         self.data = Pengetahuan()
 
@@ -151,6 +154,18 @@ class Agen:
             return HasilAgen("Halo! Ada yang ingin kamu tanyakan soal perawatan kulit, produk, pola makan, atau pola tidur hari ini?")
         if PENUTUP.match(pertanyaan):
             return HasilAgen("Sama-sama! Kalau ada yang ingin ditanyakan lagi nanti, langsung tulis saja, ya.")
+
+        if self.agentik and self.llm is not None:
+            perbarui_profil(sesi, pertanyaan)
+            try:
+                hasil = jalankan_agen(self.llm, self.retriever, SYSTEM, sesi, pertanyaan, self.max_steps)
+            except LLMError as e:
+                log.warning("LLM gagal di mode agen (%s)", e)
+                hasil = None
+            if hasil:
+                jawaban, alat, perlu_dokter = hasil
+                sesi.draf_terakhir = ""
+                return HasilAgen(jawaban, alat=alat, perlu_dokter=perlu_dokter)
 
         ciri = jawab_ciri(self.data, pertanyaan.lower(), sesi) or jawab_umum(pertanyaan.lower())
         if ciri and self.llm is None:

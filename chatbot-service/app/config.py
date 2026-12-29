@@ -26,6 +26,7 @@ class Settings:
     app_api_key: str = ""
     data_dir: Path = BASE_DIR / "data"
     max_steps: int = 6
+    agentik: bool = False
     rate_limit_per_min: int = 20        # per IP
     rate_limit_per_day: int = 300       # per IP, jendela bergulir 24 jam
     daily_llm_cap: int = 2000           # total permintaan yang boleh memanggil LLM per hari (0 = tanpa batas)
@@ -46,6 +47,7 @@ def load_settings() -> Settings:
         app_api_key=os.getenv("APP_API_KEY", "").strip(),
         data_dir=Path(os.getenv("DATA_DIR", str(BASE_DIR / "data"))),
         max_steps=int(os.getenv("MAX_STEPS", "6")),
+        agentik=os.getenv("AGENTIK", "1").strip() == "1",
         rate_limit_per_min=int(os.getenv("RATE_LIMIT_PER_MIN", "20")),
         rate_limit_per_day=int(os.getenv("RATE_LIMIT_PER_DAY", "300")),
         daily_llm_cap=int(os.getenv("DAILY_LLM_CAP", "2000")),
