@@ -74,7 +74,7 @@ if MASALAH_MODEL_PATH.exists() and MASALAH_CLASSES_PATH.exists():
     assert MASALAH_MODEL.output_shape[-1] == len(KELAS_MASALAH), (
         f"Model masalah punya {MASALAH_MODEL.output_shape[-1]} kelas, "
         f"tapi class_names_masalah.csv berisi {len(KELAS_MASALAH)}")
-    assert MASALAH_MODEL.input_shape[1:] == (sl.IMG_SIZE, sl.IMG_SIZE, 5)
+    MASALAH_IMG_SIZE = int(MASALAH_MODEL.input_shape[1])
     print(f"[ml] Urutan kelas masalah kulit yang dipakai: {KELAS_MASALAH}\n"
           f"[ml] PASTIKAN sama dengan class_names.csv hasil export training masalah kulitmu.")
 
@@ -132,7 +132,7 @@ async def predict(image: UploadFile = File(...)):
     problems: list[str] = []
     prob_detail: dict[str, float] = {}
     if MASALAH_MODEL is not None:
-        om = sl.process_image(data, crop=False)   # masalah kulit dinilai dari seluruh wajah, tanpa crop pipi
+        om = sl.process_image(data, size=MASALAH_IMG_SIZE, crop=False)   # masalah kulit dinilai dari seluruh wajah, tanpa crop pipi
         x5 = np.concatenate([om["rgb_u8"], om["mel_u8"][..., None], om["hem_u8"][..., None]],
                             axis=-1)[None].astype("float32") / 255.0
         pm = MASALAH_MODEL.predict(x5, verbose=0)[0]
