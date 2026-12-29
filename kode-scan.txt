@@ -1,0 +1,720 @@
+﻿===== app.py
+"""
+Layanan model SkinBalance: jenis kulit + masalah kulit.
+
+Backend NestJS memanggil: POST /predict  (multipart, field "image")
+Balasan: {"skin_type": "Berminyak", "problems": ["Berjerawat"], "confidence": 0.93, ...}
+
+Praproses HARUS sama dengan saat training (lihat notebook), semuanya ada di skin_layers.process_image:
+  - jenis kulit  : model A (RGB 3 channel), crop pipi
+  - masalah kulit: model B (RGB + peta melanin + peta hemoglobin = 5 channel), TANPA crop
+Keduanya dibagi 255 sebelum masuk model.
+"""
+import os
+from pathlib import Path
+
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+
+import numpy as np
+import tensorflow as tf
+from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
+
+import skin_layers as sl
+
+BASE = Path(__file__).parent
+MODEL_PATH = Path(os.getenv("MODEL_PATH", BASE / "models" / "cnn_dasar_A.keras"))
+CLASSES_PATH = Path(os.getenv("CLASSES_PATH", BASE / "models" / "class_names.csv"))
+CROP_PATH = Path(os.getenv("CROP_PATH", BASE / "models" / "crop_pipi.txt"))
+TOKEN = os.getenv("ML_SCAN_TOKEN", "")          # kosong = tanpa token
+MAX_BYTES = int(os.getenv("MAX_UPLOAD_MB", "8")) * 1024 * 1024
+MIN_CONFIDENCE = float(os.getenv("MIN_CONFIDENCE", "0.60"))
+
+# Model masalah kulit (opsional: bila file tidak ada, "problems" dikembalikan kosong)
+MASALAH_MODEL_PATH = Path(os.getenv("MASALAH_MODEL_PATH", BASE / "models" / "mobilenet_B_masalah.keras"))
+MASALAH_CLASSES_PATH = Path(os.getenv("MASALAH_CLASSES_PATH", BASE / "models" / "class_names_masalah.csv"))
+# Model masalah kulit memilih 1 kelas (softmax). Kelas lain ikut dilaporkan bila peluangnya >= ambang ini.
+PROBLEM_THRESHOLD = float(os.getenv("PROBLEM_THRESHOLD", "0.25"))
+MAX_PROBLEMS = int(os.getenv("MAX_PROBLEMS", "3"))
+
+KELAS = [l.strip() for l in CLASSES_PATH.read_text().splitlines() if l.strip()]
+CROP_PIPI = CROP_PATH.read_text().strip().lower() == "true"
+MODEL = tf.keras.models.load_model(MODEL_PATH, safe_mode=True, compile=False)
+assert MODEL.output_shape[-1] == len(KELAS), (
+    f"Model punya {MODEL.output_shape[-1]} kelas, tapi class_names.csv berisi {len(KELAS)}")
+assert MODEL.input_shape[1:3] == (sl.IMG_SIZE, sl.IMG_SIZE)
+
+MASALAH_MODEL = None
+KELAS_MASALAH: list[str] = []
+if MASALAH_MODEL_PATH.exists() and MASALAH_CLASSES_PATH.exists():
+    KELAS_MASALAH = [l.strip() for l in MASALAH_CLASSES_PATH.read_text().splitlines() if l.strip()]
+    MASALAH_MODEL = tf.keras.models.load_model(MASALAH_MODEL_PATH, safe_mode=True, compile=False)
+    assert MASALAH_MODEL.output_shape[-1] == len(KELAS_MASALAH), (
+        f"Model masalah punya {MASALAH_MODEL.output_shape[-1]} kelas, "
+        f"tapi class_names_masalah.csv berisi {len(KELAS_MASALAH)}")
+    assert MASALAH_MODEL.input_shape[1:] == (sl.IMG_SIZE, sl.IMG_SIZE, 5)
+    print(f"[ml] Urutan kelas masalah kulit yang dipakai: {KELAS_MASALAH}\n"
+          f"[ml] PASTIKAN sama dengan class_names.csv hasil export training masalah kulitmu.")
+
+
+def label_masalah(key: str) -> str:
+    """Kunci folder dataset -> label yang dikenal backend/app, mis. pori_besar -> 'Pori besar', jerawat -> 'Berjerawat'."""
+    k = key.replace("_", " ").strip().lower()
+    if k == "jerawat":
+        return "Berjerawat"
+    return k[:1].upper() + k[1:]
+
+
+app = FastAPI(title="SkinBalance ML", version="1.1")
+
+
+def cek_token(authorization: str | None = Header(default=None)):
+    if TOKEN and authorization != f"Bearer {TOKEN}":
+        raise HTTPException(status_code=401, detail="Token tidak valid")
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "kelas": KELAS, "crop_pipi": CROP_PIPI,
+            "model_masalah_aktif": MASALAH_MODEL is not None, "kelas_masalah": KELAS_MASALAH}
+
+
+@app.post("/predict", dependencies=[Depends(cek_token)])
+async def predict(image: UploadFile = File(...)):
+    data = await image.read()
+    if not data or len(data) > MAX_BYTES:
+        raise HTTPException(status_code=413, detail="Ukuran foto tidak valid")
+    o = sl.process_image(data, crop=CROP_PIPI)
+    if o is None:
+        raise HTTPException(status_code=422, detail="Gambar tidak bisa dibaca")
+    x = o["rgb_u8"][None].astype("float32") / 255.0
+    p = MODEL.predict(x, verbose=0)[0]
+    i = int(np.argmax(p))
+    kulit = float((o["mask"] > 0).mean())
+
+    problems: list[str] = []
+    prob_detail: dict[str, float] = {}
+    if MASALAH_MODEL is not None:
+        om = sl.process_image(data, crop=False)   # masalah kulit dinilai dari seluruh wajah, tanpa crop pipi
+        x5 = np.concatenate([om["rgb_u8"], om["mel_u8"][..., None], om["hem_u8"][..., None]],
+                            axis=-1)[None].astype("float32") / 255.0
+        pm = MASALAH_MODEL.predict(x5, verbose=0)[0]
+        urut = [int(j) for j in np.argsort(pm)[::-1]]
+        pilih = [urut[0]] + [j for j in urut[1:] if pm[j] >= PROBLEM_THRESHOLD]
+        problems = [label_masalah(KELAS_MASALAH[j]) for j in pilih[:MAX_PROBLEMS]]
+        prob_detail = {label_masalah(k): round(float(v), 4) for k, v in zip(KELAS_MASALAH, pm)}
+
+    return {
+        "skin_type": KELAS[i].capitalize(),
+        "problems": problems,        "confidence": round(float(p[i]), 4),
+        "low_confidence": bool(p[i] < MIN_CONFIDENCE),
+        "face_cropped": bool(o["cropped"]),
+        "skin_area_ratio": round(kulit, 3),
+        "probabilities": {k: round(float(v), 4) for k, v in zip(KELAS, p)},
+        "problem_probabilities": prob_detail,
+    }
+===== README.md
+# ml-service: model jenis kulit + masalah kulit
+
+Layanan kecil (Python + FastAPI) yang memuat dua model hasil training notebook-mu: `cnn_dasar_A.keras` (jenis kulit) dan `mobilenet_B_masalah.keras` (masalah kulit).
+Backend NestJS memanggilnya lewat `ML_SCAN_URL`. Backend tidak membaca file model langsung.
+
+## Isi
+> Zip ini **tidak menyertakan file model** (ukurannya besar). Salin dua file `.keras` milikmu ke folder `models/` dan beri nama persis: `cnn_dasar_A.keras` dan `mobilenet_B_masalah.keras` (isinya: file yang kamu kirim, tanpa akhiran `.zip`).
+
+- `app.py` – layanan (`GET /health`, `POST /predict`)
+- `skin_layers.py` – praproses dari notebook (standarisasi foto, crop pipi, resize 128, denoising). **Jangan diubah**: harus sama persis dengan saat training.
+- `models/cnn_dasar_A.keras` – modelmu (input 128×128 RGB, 4 kelas, dibagi 255)
+- `models/class_names.csv` – urutan kelas: `berminyak, kering, normal, sensitif`
+- `models/crop_pipi.txt` – `True` (jenis kulit dinilai dari area pipi)
+- `models/mobilenet_B_masalah.keras` – model masalah kulit (input 128×128×5: foto + peta melanin + peta hemoglobin, 8 kelas, tanpa crop pipi)
+- `models/class_names_masalah.csv` – urutan 8 kelas masalah. **Ini tebakan alfabet dari nama folder dataset. Samakan dengan `class_names.csv` hasil export training masalahmu.**
+
+## Menjalankan (Python 3.10–3.13)
+```
+cd ml-service
+python -m venv .venv
+.venv\Scripts\activate          # Windows   (Linux/Mac: source .venv/bin/activate)
+pip install -r requirements.txt
+python -m uvicorn app:app --host 127.0.0.1 --port 8001
+```
+Cek: buka http://127.0.0.1:8001/health lalu pastikan ada daftar 4 kelas.
+
+Lalu di `.env` backend isi:
+```
+ML_SCAN_URL=http://127.0.0.1:8001/predict
+```
+Restart backend (`npm run start:dev`). Respons scan akan berisi `"analyzer": "ml"`.
+
+## Kontrak
+`POST /predict` (multipart, field `image`) membalas
+```json
+{"skin_type":"Normal","problems":["Penuaan"],"confidence":0.77,"low_confidence":false,
+ "face_cropped":true,"skin_area_ratio":1.0,"probabilities":{"berminyak":0.13,"kering":0.10,"normal":0.77,"sensitif":0.0}}
+```
+- `problems`: model masalah kulit memilih 1 kelas (softmax). Kelas lain ikut bila peluangnya ≥ `PROBLEM_THRESHOLD` (default 0.25), maksimal `MAX_PROBLEMS` (default 3). Foto selalu mendapat minimal satu masalah, karena modelnya tidak punya kelas "tidak ada masalah".
+- `low_confidence: true` bila keyakinan tertinggi < 0.60 (hasil kurang bisa dipercaya).
+- Opsional: env `ML_SCAN_TOKEN` (samakan dengan di backend), `MIN_CONFIDENCE`, `MAX_UPLOAD_MB`.
+
+## Catatan penting
+- Urutan kelas diambil dari `LabelEncoder` di notebook (alfabet). Kalau `class_names.csv` dari hasil export-mu berbeda, ganti isi file ini dengan punyamu.
+- Model memuat dengan `safe_mode=True`, jadi file `.keras` yang berisi kode tersembunyi akan ditolak.
+- Akurasi 90% itu dari data uji internal (120 foto). Foto dari HP pengguna bisa lebih rendah, uji dulu dengan foto sungguhan.
+===== compare-scans.ts
+export interface ComparableScan {
+  skinType: string;
+  problems: string[];
+}
+
+export interface ScanComparison {
+  skinTypeChanged: boolean;
+  /** Masalah yang ada di "before" dan sudah tidak ada di "after". */
+  resolvedProblems: string[];
+  /** Masalah yang baru muncul di "after". */
+  newProblems: string[];
+  /** Masalah yang masih ada di keduanya. */
+  remainingProblems: string[];
+  problemCountBefore: number;
+  problemCountAfter: number;
+  /** Berdasarkan jumlah masalah: improved (berkurang), worsened (bertambah), unchanged. */
+  trend: 'improved' | 'worsened' | 'unchanged';
+}
+
+export function compareScans(before: ComparableScan, after: ComparableScan): ScanComparison {
+  const b = new Set(before.problems);
+  const a = new Set(after.problems);
+  const resolvedProblems = before.problems.filter((p) => !a.has(p));
+  const newProblems = after.problems.filter((p) => !b.has(p));
+  const remainingProblems = after.problems.filter((p) => b.has(p));
+  const trend =
+    after.problems.length < before.problems.length
+      ? 'improved'
+      : after.problems.length > before.problems.length
+        ? 'worsened'
+        : 'unchanged';
+  return {
+    skinTypeChanged: before.skinType !== after.skinType,
+    resolvedProblems,
+    newProblems,
+    remainingProblems,
+    problemCountBefore: before.problems.length,
+    problemCountAfter: after.problems.length,
+    trend,
+  };
+}
+===== scans.controller.ts
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+  Res,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import type { Response } from 'express';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
+import type { AuthUser } from '../common/decorators/current-user.decorator.js';
+import { TopKQueryDto } from '../recommendations/dto/recommend-query.dto.js';
+import { CreateScanDto } from './dto/create-scan.dto.js';
+import { CompareQueryDto, ListScansQueryDto } from './dto/scan-query.dto.js';
+import { ScansService } from './scans.service.js';
+
+@Controller('scans')
+export class ScansController {
+  constructor(private readonly scans: ScansService) {}
+
+  /**
+   * Scan baru (layar Kamera -> Hasil analisis). multipart/form-data:
+   *   image : file foto wajah (JPEG/PNG/WebP, opsional kecuali model aktif)
+   *   age   : usia (opsional)
+   */
+  @Post()
+  @UseInterceptors(FileInterceptor('image'))
+  create(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: CreateScanDto,
+    @UploadedFile() image?: Express.Multer.File,
+  ) {
+    return this.scans.create(user.id, dto, image);
+  }
+
+  /** Riwayat scan, terbaru lebih dulu (layar Riwayat). */
+  @Get()
+  list(@CurrentUser() user: AuthUser, @Query() query: ListScansQueryDto) {
+    return this.scans.list(user.id, query.page, query.limit);
+  }
+
+  /** Scan terakhir lengkap dengan bahan aktifnya (Beranda). Null bila belum pernah scan. */
+  @Get('latest')
+  latest(@CurrentUser() user: AuthUser) {
+    return this.scans.latest(user.id);
+  }
+
+  /** Bandingkan dua scan (layar Before-After). */
+  @Get('compare')
+  compare(@CurrentUser() user: AuthUser, @Query() query: CompareQueryDto) {
+    return this.scans.compare(user.id, query.beforeId, query.afterId);
+  }
+
+  @Get(':id')
+  findOne(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.scans.findOne(user.id, id);
+  }
+
+  /** Rekomendasi produk berdasarkan hasil scan ini. */
+  @Get(':id/recommendations')
+  recommendations(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query() query: TopKQueryDto,
+  ) {
+    return this.scans.recommendationsFor(user.id, id, query.topK);
+  }
+
+  /** Foto scan. Butuh token, hanya pemiliknya yang bisa melihat. */
+  @Get(':id/image')
+  async image(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Res() res: Response,
+  ) {
+    const path = await this.scans.imagePath(user.id, id);
+    res.setHeader('Cache-Control', 'private, max-age=3600');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.sendFile(path);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  async remove(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string): Promise<void> {
+    await this.scans.remove(user.id, id);
+  }
+}
+===== scans.module.ts
+import { randomUUID } from 'node:crypto';
+import { BadRequestException, Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MulterModule } from '@nestjs/platform-express';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { diskStorage } from 'multer';
+import { IngredientsModule } from '../ingredients/ingredients.module.js';
+import { RecommendationsModule } from '../recommendations/recommendations.module.js';
+import { UsersModule } from '../users/users.module.js';
+import { Scan } from './entities/scan.entity.js';
+import { ScansController } from './scans.controller.js';
+import { ScansService } from './scans.service.js';
+import { SkinAnalyzerService } from './skin-analyzer.service.js';
+import { ALLOWED_MIME, resolveUploadDir } from './upload.util.js';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([Scan]),
+    IngredientsModule,
+    RecommendationsModule,
+    UsersModule,
+    MulterModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        storage: diskStorage({
+          destination: resolveUploadDir(config),
+          // nama file acak + ekstensi dari mimetype; nama asli dari klien tidak dipakai
+          filename: (_req, file, cb) => cb(null, `${randomUUID()}${ALLOWED_MIME[file.mimetype] ?? ''}`),
+        }),
+        limits: { fileSize: Number(config.get<string>('MAX_UPLOAD_MB', '5')) * 1024 * 1024, files: 1 },
+        fileFilter: (_req, file, cb) => {
+          if (ALLOWED_MIME[file.mimetype]) return cb(null, true);
+          cb(new BadRequestException('Format foto harus JPEG, PNG, atau WebP'), false);
+        },
+      }),
+    }),
+  ],
+  controllers: [ScansController],
+  providers: [ScansService, SkinAnalyzerService],
+  exports: [ScansService],
+})
+export class ScansModule {}
+===== scans.service.ts
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { InjectRepository } from '@nestjs/typeorm';
+import { unlink } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { Repository } from 'typeorm';
+import { IngredientsService } from '../ingredients/ingredients.service.js';
+import { compareScans } from '../knowledge/compare-scans.js';
+import { ageNote } from '../knowledge/select-ingredients.js';
+import { PROBLEM_DESCRIPTION, SKIN_TYPE_DESCRIPTION } from '../knowledge/skin-labels.js';
+import type { SkinProblem, SkinType } from '../knowledge/skin-labels.js';
+import { RecommendationsService } from '../recommendations/recommendations.service.js';
+import { UsersService } from '../users/users.service.js';
+import { CreateScanDto } from './dto/create-scan.dto.js';
+import { Scan } from './entities/scan.entity.js';
+import { SkinAnalyzerService } from './skin-analyzer.service.js';
+import { detectImageType, resolveUploadDir } from './upload.util.js';
+
+@Injectable()
+export class ScansService {
+  private readonly uploadDir: string;
+
+  constructor(
+    @InjectRepository(Scan) private readonly scans: Repository<Scan>,
+    private readonly analyzer: SkinAnalyzerService,
+    private readonly ingredients: IngredientsService,
+    private readonly recommendations: RecommendationsService,
+    private readonly users: UsersService,
+    config: ConfigService,
+  ) {
+    this.uploadDir = resolveUploadDir(config);
+  }
+
+  // ---------- bentuk respons ----------
+
+  toListItem(s: Scan) {
+    return {
+      id: s.id,
+      date: s.createdAt,
+      skinType: s.skinType,
+      problems: s.problems,
+      summary: [s.skinType, ...s.problems].join(', '),
+      age: s.age,
+      imageUrl: s.imageFile ? `/scans/${s.id}/image` : null,
+      analyzer: s.analyzer,
+    };
+  }
+
+  async toDetail(s: Scan) {
+    const { ingredients } = await this.ingredients.recommendWithNote(s.skinType, s.problems);
+    return {
+      ...this.toListItem(s),
+      skinTypeDescription: SKIN_TYPE_DESCRIPTION[s.skinType as SkinType] ?? '',
+      problemInfo: s.problems.map((name) => ({
+        name,
+        description: PROBLEM_DESCRIPTION[name as SkinProblem] ?? '',
+      })),
+      ingredients,
+      ageNote: ageNote(s.age),
+    };
+  }
+
+  // ---------- operasi ----------
+
+  async create(userId: string, dto: CreateScanDto, file?: Express.Multer.File) {
+    try {
+      if (file && detectImageType(file.path) === null) {
+        throw new BadRequestException('File bukan gambar yang valid (JPEG, PNG, atau WebP).');
+      }
+      const user = await this.users.findById(userId);
+      const previous = await this.scans.count({ where: { userId } });
+      const result = await this.analyzer.analyze(file, previous);
+      const scan = await this.scans.save(
+        this.scans.create({
+          userId,
+          skinType: result.skinType,
+          problems: result.problems,
+          age: dto.age ?? user.age,
+          imageFile: file?.filename ?? null,
+          analyzer: result.analyzer,
+        }),
+      );
+      return await this.toDetail(scan);
+    } catch (e) {
+      if (file) await this.removeFile(file.filename);
+      throw e;
+    }
+  }
+
+  async list(userId: string, page = 1, limit = 50) {
+    const [rows, total] = await this.scans.findAndCount({
+      where: { userId },
+      order: { createdAt: 'DESC' },
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+    return { items: rows.map((s) => this.toListItem(s)), total, page, limit };
+  }
+
+  /** Scan terbaru milik user, atau null bila belum pernah scan. */
+  latestEntity(userId: string): Promise<Scan | null> {
+    return this.scans.findOne({ where: { userId }, order: { createdAt: 'DESC' } });
+  }
+
+  async latest(userId: string) {
+    const scan = await this.latestEntity(userId);
+    return scan ? this.toDetail(scan) : null;
+  }
+
+  private async findOwned(userId: string, id: string): Promise<Scan> {
+    const scan = await this.scans.findOne({ where: { id, userId } });
+    if (!scan) throw new NotFoundException('Scan tidak ditemukan');
+    return scan;
+  }
+
+  async findOne(userId: string, id: string) {
+    return this.toDetail(await this.findOwned(userId, id));
+  }
+
+  async recommendationsFor(userId: string, id: string, topK?: number) {
+    const scan = await this.findOwned(userId, id);
+    return this.recommendations.recommend(scan.skinType, scan.problems, topK);
+  }
+
+  async compare(userId: string, beforeId: string, afterId: string) {
+    if (beforeId === afterId) {
+      throw new BadRequestException('Pilih dua scan yang berbeda untuk dibandingkan');
+    }
+    const [before, after] = await Promise.all([
+      this.findOwned(userId, beforeId),
+      this.findOwned(userId, afterId),
+    ]);
+    return {
+      before: this.toListItem(before),
+      after: this.toListItem(after),
+      comparison: compareScans(before, after),
+    };
+  }
+
+  async imagePath(userId: string, id: string): Promise<string> {
+    const scan = await this.findOwned(userId, id);
+    if (!scan.imageFile) throw new NotFoundException('Scan ini tidak punya foto');
+    const path = join(this.uploadDir, scan.imageFile);
+    if (!existsSync(path)) throw new NotFoundException('File foto tidak ditemukan');
+    return path;
+  }
+
+  async remove(userId: string, id: string): Promise<void> {
+    const scan = await this.findOwned(userId, id);
+    await this.scans.remove(scan);
+    if (scan.imageFile) await this.removeFile(scan.imageFile);
+  }
+
+  private async removeFile(filename: string): Promise<void> {
+    try {
+      await unlink(join(this.uploadDir, filename));
+    } catch {
+      // file sudah tidak ada: tidak masalah
+    }
+  }
+}
+===== skin-analyzer.service.ts
+import { BadGatewayException, BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { readFile } from 'node:fs/promises';
+import {
+  normalizeProblem,
+  normalizeSkinType,
+} from '../knowledge/skin-labels.js';
+import type { SkinProblem, SkinType } from '../knowledge/skin-labels.js';
+
+export interface AnalysisResult {
+  skinType: SkinType;
+  problems: SkinProblem[];
+  /** "mock" = hasil contoh, "ml" = hasil model sungguhan */
+  analyzer: 'mock' | 'ml';
+}
+
+// Hasil contoh yang sama dengan _samples di skin_analysis_screen.dart, dipakai bergantian per scan.
+const MOCK_SAMPLES: { skinType: SkinType; problems: SkinProblem[] }[] = [
+  { skinType: 'Berminyak', problems: ['Berjerawat', 'Pori besar'] },
+  { skinType: 'Berminyak', problems: ['Pori besar'] },
+  { skinType: 'Normal', problems: ['Kusam', 'Dehidrasi'] },
+  { skinType: 'Sensitif', problems: ['Iritasi'] },
+];
+
+/**
+ * TITIK SAMBUNG MODEL SCAN.
+ *
+ * - ML_SCAN_URL kosong  -> hasil contoh (mock), cukup untuk menjalankan seluruh alur aplikasi.
+ * - ML_SCAN_URL terisi  -> foto dikirim ke layanan model Anda:
+ *       POST {ML_SCAN_URL}   multipart/form-data, field "image" (file)
+ *       (opsional) header Authorization: Bearer {ML_SCAN_TOKEN}
+ *   dan layanan itu menjawab JSON:
+ *       { "skin_type": "Berminyak", "problems": ["Berjerawat", "Pori besar"] }
+ *   Nama jenis kulit/masalah boleh berupa label tampilan ("Berjerawat") atau kunci model ("jerawat").
+ */
+@Injectable()
+export class SkinAnalyzerService {
+  private readonly logger = new Logger(SkinAnalyzerService.name);
+
+  constructor(private readonly config: ConfigService) {}
+
+  get mode(): 'mock' | 'ml' {
+    return this.config.get<string>('ML_SCAN_URL') ? 'ml' : 'mock';
+  }
+
+  async analyze(file: Express.Multer.File | undefined, previousScanCount: number): Promise<AnalysisResult> {
+    if (this.mode === 'mock') {
+      const sample = MOCK_SAMPLES[previousScanCount % MOCK_SAMPLES.length];
+      return { skinType: sample.skinType, problems: [...sample.problems], analyzer: 'mock' };
+    }
+    if (!file) {
+      throw new BadRequestException('Foto wajah wajib dikirim (field "image") karena analisis memakai model.');
+    }
+    return this.callModel(file);
+  }
+
+  private async callModel(file: Express.Multer.File): Promise<AnalysisResult> {
+    const url = this.config.getOrThrow<string>('ML_SCAN_URL');
+    const token = this.config.get<string>('ML_SCAN_TOKEN');
+    const timeoutMs = Number(this.config.get<string>('ML_SCAN_TIMEOUT_MS', '15000'));
+
+    const form = new FormData();
+    form.append('image', new Blob([await readFile(file.path)], { type: file.mimetype }), file.filename);
+
+    let body: Record<string, unknown>;
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        body: form,
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!res.ok) {
+        this.logger.error(`Layanan model menjawab ${res.status}`);
+        throw new BadGatewayException('Layanan analisis kulit sedang bermasalah. Coba lagi nanti.');
+      }
+      body = (await res.json()) as Record<string, unknown>;
+    } catch (e) {
+      if (e instanceof BadGatewayException) throw e;
+      this.logger.error(`Gagal menghubungi layanan model: ${(e as Error).message}`);
+      throw new BadGatewayException('Layanan analisis kulit tidak dapat dihubungi. Coba lagi nanti.');
+    }
+
+    const skinType = normalizeSkinType(body.skin_type ?? body.skinType);
+    const rawProblems = body.problems ?? body.masalah;
+    if (!skinType || !Array.isArray(rawProblems)) {
+      this.logger.error(`Respons model tidak sesuai kontrak: ${JSON.stringify(body).slice(0, 300)}`);
+      throw new BadGatewayException('Respons layanan analisis kulit tidak valid.');
+    }
+    const problems = [...new Set(rawProblems.map((p) => normalizeProblem(p)))].filter(
+      (p): p is SkinProblem => p !== undefined,
+    );
+    if (problems.length !== new Set(rawProblems).size) {
+      this.logger.warn(`Sebagian label masalah dari model tidak dikenal dan dilewati: ${JSON.stringify(rawProblems)}`);
+    }
+    return { skinType, problems, analyzer: 'ml' };
+  }
+}
+===== upload.util.ts
+import { mkdirSync, openSync, readSync, closeSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { ConfigService } from '@nestjs/config';
+
+export const ALLOWED_MIME: Record<string, string> = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+};
+
+/** Folder penyimpanan foto scan (UPLOAD_DIR, relatif terhadap folder proyek). Dibuat bila belum ada. */
+export function resolveUploadDir(config: ConfigService): string {
+  const dir = resolve(process.cwd(), config.get<string>('UPLOAD_DIR', 'uploads'));
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+export type DetectedImage = 'image/jpeg' | 'image/png' | 'image/webp';
+
+/** Mengenali jenis gambar dari byte pertama file (bukan dari klaim klien). */
+export function detectImageType(path: string): DetectedImage | null {
+  const fd = openSync(path, 'r');
+  try {
+    const buf = Buffer.alloc(12);
+    readSync(fd, buf, 0, 12, 0);
+    if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'image/jpeg';
+    if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+      return 'image/png';
+    }
+    if (buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') {
+      return 'image/webp';
+    }
+    return null;
+  } finally {
+    closeSync(fd);
+  }
+}
+===== create-scan.dto.ts
+import { IsInt, IsOptional, Max, Min } from 'class-validator';
+
+/** Field teks pada multipart/form-data untuk POST /scans (foto dikirim di field "image"). */
+export class CreateScanDto {
+  /** Usia saat scan (10-90). Bila kosong dipakai usia dari profil. */
+  @IsOptional()
+  @IsInt()
+  @Min(10)
+  @Max(90)
+  age?: number;
+}
+===== scan-query.dto.ts
+import { IsInt, IsNotEmpty, IsOptional, IsUUID, Max, Min } from 'class-validator';
+
+export class ListScansQueryDto {
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  page?: number = 1;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  limit?: number = 50;
+}
+
+export class CompareQueryDto {
+  @IsUUID()
+  @IsNotEmpty()
+  beforeId: string;
+
+  @IsUUID()
+  @IsNotEmpty()
+  afterId: string;
+}
+===== scan.entity.ts
+import { Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { User } from '../../users/entities/user.entity.js';
+
+/** Satu kali scan wajah: hasil analisis (jenis kulit + masalah) beserta foto (opsional). */
+@Entity('scans')
+export class Scan {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Index()
+  @Column({ name: 'user_id', type: 'uuid' })
+  userId: string;
+
+  @ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'user_id' })
+  user: User;
+
+  /** Label tampilan, mis. "Berminyak" (lihat knowledge/skin-labels.ts). */
+  @Column({ name: 'skin_type', type: 'varchar', length: 20 })
+  skinType: string;
+
+  /** Label tampilan, mis. ["Berjerawat", "Pori besar"]. Boleh kosong. */
+  @Column({ type: 'text', array: true, default: () => "'{}'" })
+  problems: string[];
+
+  @Column({ type: 'int', nullable: true })
+  age: number | null;
+
+  /** Nama file di folder upload (bukan path). Diakses lewat GET /scans/:id/image. */
+  @Column({ name: 'image_file', type: 'varchar', length: 100, nullable: true })
+  imageFile: string | null;
+
+  /** Siapa yang menghasilkan analisis: "mock" (contoh) atau "ml" (model sungguhan). */
+  @Column({ type: 'varchar', length: 20, default: 'mock' })
+  analyzer: string;
+
+  @Index()
+  @CreateDateColumn({ name: 'created_at' })
+  createdAt: Date;
+}

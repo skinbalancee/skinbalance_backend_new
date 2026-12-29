@@ -1,0 +1,138 @@
+[
+  {
+    "id": 1,
+    "topik": "Rutinitas dasar",
+    "sumber": "Alomedika",
+    "judul": "Prinsip Perawatan Kulit Dasar",
+    "url": "https://alomedika.com/prinsip-perawatan-kulit-dasar",
+    "penulis_tanggal": "dr. Fresa Nathania Rahardjo, M.Biomed, Sp.KK; 9 rujukan jurnal"
+  },
+  {
+    "id": 3,
+    "topik": "Jenis kulit",
+    "sumber": "Halodoc",
+    "judul": "Skin type: kenali jenis kulitmu dan cara merawatnya",
+    "url": "https://www.halodoc.com/artikel/skin-type-kenali-jenis-kulitmu-dan-cara-merawatnya",
+    "penulis_tanggal": "Redaksi Halodoc; 12 Feb 2026"
+  },
+  {
+    "id": 5,
+    "topik": "Jerawat",
+    "sumber": "MSD Manual Indonesia",
+    "judul": "Jerawat",
+    "url": "https://www.msdmanuals.com/id/home/gangguan-kulit/jerawat-dan-gangguan-terkait/jerawat",
+    "penulis_tanggal": "Tim MSD Manual; tanpa nama penulis dan tanggal"
+  },
+  {
+    "id": 10,
+    "topik": "Bekas jerawat",
+    "sumber": "KlikDokter",
+    "judul": "Mengenal jenis bopeng dan acne scars",
+    "url": "https://www.klikdokter.com/info-sehat/kulit/mengenal-jenis-bopeng-dan-acne-scars",
+    "penulis_tanggal": "Ditinjau dr. Dyah Novita Anggraini; 12 Des 2024"
+  },
+  {
+    "id": 11,
+    "topik": "Flek hitam",
+    "sumber": "MSD Manual Indonesia",
+    "judul": "Melasma",
+    "url": "https://www.msdmanuals.com/id/home/gangguan-kulit/gangguan-pigmen/melasma",
+    "penulis_tanggal": "Tim MSD Manual; tanpa nama penulis dan tanggal"
+  },
+  {
+    "id": 13,
+    "topik": "Pori besar",
+    "sumber": "Alodokter",
+    "judul": "Cara mengatasi pori-pori besar secara mandiri dan medis",
+    "url": "https://www.alodokter.com/cara-mengatasi-pori-pori-besar-secara-mandiri-dan-medis",
+    "penulis_tanggal": "Tanpa peninjau dokter; diperbarui 18 Sep 2025"
+  },
+  {
+    "id": 14,
+    "topik": "Dehidrasi",
+    "sumber": "KlikDokter",
+    "judul": "Ini bedanya antara kulit kering dan kulit dehidrasi",
+    "url": "https://www.klikdokter.com/info-sehat/kulit/ini-bedanya-antara-kulit-kering-dan-kulit-dehidrasi",
+    "penulis_tanggal": "dr. Astrid Wulan Kusumoastuti; 23 Jul 2018"
+  },
+  {
+    "id": 16,
+    "topik": "Bahan aktif",
+    "sumber": "Halodoc",
+    "judul": "Bahan aktif skincare apa saja, ini daftar lengkapnya",
+    "url": "https://www.halodoc.com/artikel/bahan-aktif-skincare-apa-saja-ini-daftar-lengkapnya",
+    "penulis_tanggal": "Redaksi Halodoc; 23 Feb 2026"
+  },
+  {
+    "id": 17,
+    "topik": "Kombinasi bahan",
+    "sumber": "Alodokter",
+    "judul": "Daftar kandungan skincare yang baik untuk dikombinasikan",
+    "url": "https://www.alodokter.com/daftar-kandungan-skincare-yang-baik-untuk-dikombinasikan",
+    "penulis_tanggal": "Tanpa peninjau dokter; diperbarui 6 Nov 2024"
+  },
+  {
+    "id": 18,
+    "topik": "Retinol",
+    "sumber": "Halodoc",
+    "judul": "Manfaat retinol dalam skincare dan cara efektif penggunaannya",
+    "url": "https://www.halodoc.com/artikel/manfaat-retinol-dalam-skincare-dan-cara-efektif-penggunaannya",
+    "penulis_tanggal": "dr. Erlian Dimas, SpDVE; 19 Mei 2026"
+  },
+  {
+    "id": 19,
+    "topik": "Tabir surya",
+    "sumber": "Alodokter",
+    "judul": "Kenali perbedaan SPF dan PA dalam tabir surya",
+    "url": "https://www.alodokter.com/kenali-perbedaan-spf-dan-pa-dalam-tabir-surya",
+    "penulis_tanggal": "Tanpa peninjau dokter; diperbarui 19 Sep 2025"
+  },
+  {
+    "id": 21,
+    "topik": "Tidur",
+    "sumber": "KlikDokter",
+    "judul": "Efek kurang tidur bagi kesehatan kulit wajah",
+    "url": "https://www.klikdokter.com/info-sehat/kulit/efek-kurang-tidur-bagi-kesehatan-kulit-wajah",
+    "penulis_tanggal": "Tim Medis KlikDokter; 20 Mei 2021"
+  },
+  {
+    "id": 24,
+    "topik": "Makanan",
+    "sumber": "Hello Sehat",
+    "judul": "Makanan tinggi glukosa penyebab jerawat",
+    "url": "https://hellosehat.com/penyakit-kulit/jerawat/makanan-tinggi-glukosa-penyebab-jerawat/",
+    "penulis_tanggal": "dr. Dinda Saraswati Murniastuti, Sp.DV; 6 Mar 2024"
+  },
+  {
+    "id": 25,
+    "topik": "Iritasi",
+    "sumber": "Alodokter",
+    "judul": "Iritasi kulit wajah: penyebab dan cara mengatasinya",
+    "url": "https://www.alodokter.com/iritasi-kulit-wajah-ketahui-5-penyebab-dan-cara-mengatasinya",
+    "penulis_tanggal": "Diperbarui 26 Jan 2026"
+  },
+  {
+    "id": 26,
+    "topik": "Iritasi",
+    "sumber": "MSD Manual Indonesia",
+    "judul": "Dermatitis Kontak",
+    "url": "https://www.msdmanuals.com/id/home/gangguan-kulit/gatal-dan-dermatitis/dermatitis-kontak",
+    "penulis_tanggal": "Tim MSD Manual"
+  },
+  {
+    "id": 27,
+    "topik": "Penuaan",
+    "sumber": "KlikDokter",
+    "judul": "Cara mencegah munculnya tanda penuaan dini pada kulit",
+    "url": "https://www.klikdokter.com/info-sehat/kulit/7-kiat-memperlambat-penuaan-dini",
+    "penulis_tanggal": "dr. Melyawati Hermawan, Sp.KK; 21 Des 2023"
+  },
+  {
+    "id": 28,
+    "topik": "Penuaan",
+    "sumber": "Alodokter",
+    "judul": "Penuaan dini dan kebiasaan pemicunya",
+    "url": "https://www.alodokter.com/lima-kebiasaan-yang-memicu-penuaan-dini-kulit",
+    "penulis_tanggal": "Alodokter"
+  }
+]

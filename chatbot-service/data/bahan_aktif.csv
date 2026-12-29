@@ -1,0 +1,481 @@
+age_group,skin_type,sensitivity,concern,ingredients
+37-45,2,tidak,4,azelaic acid + salicylic acid + zinc pca
+14-18,3,ya,3,chamomile extract + aloe vera + niacinamide
+19-24,3,ya,2,kojic acid + niacinamide + alpha arbutin
+37-45,0,tidak,2,alpha arbutin + vitamin c + licorice extract
+14-18,3,ya,2,alpha arbutin + niacinamide + vitamin c
+37-45,1,tidak,3,chamomile extract + niacinamide + centella asiatica
+25-36,0,tidak,1,hyaluronic acid + caffeine + niacinamide
+19-24,3,ya,1,niacinamide + aloe vera + licorice extract
+37-45,2,tidak,5,vitamin c + hyaluronic acid + lactic acid
+45+,3,ya,5,lactic acid + niacinamide + hyaluronic acid
+25-36,2,tidak,0,alpha arbutin + licorice extract + vitamin c
+37-45,0,tidak,2,kojic acid + licorice extract + vitamin c
+19-24,3,ya,4,niacinamide + salicylic acid + green tea extract
+19-24,0,tidak,3,aloe vera + green tea extract + chamomile extract
+37-45,2,tidak,2,vitamin c + kojic acid + alpha arbutin
+25-36,2,tidak,6,retinol + coenzyme q10 + niacinamide
+19-24,2,tidak,3,aloe vera + chamomile extract + niacinamide
+25-36,3,ya,4,benzoyl peroxide + salicylic acid + niacinamide
+25-36,2,tidak,2,niacinamide + kojic acid + licorice extract
+37-45,1,tidak,5,green tea extract + hyaluronic acid + vitamin c
+25-36,1,tidak,4,niacinamide + salicylic acid + azelaic acid
+45+,3,ya,7,green tea extract + salicylic acid + azelaic acid
+37-45,2,tidak,4,niacinamide + salicylic acid + green tea extract
+25-36,0,tidak,1,niacinamide + aloe vera + vitamin c
+25-36,2,tidak,6,hyaluronic acid + niacinamide + peptides
+14-18,3,ya,7,azelaic acid + salicylic acid + green tea extract
+19-24,0,tidak,7,green tea extract + niacinamide + azelaic acid
+19-24,0,tidak,5,lactic acid + green tea extract + vitamin c
+25-36,0,tidak,4,salicylic acid + azelaic acid + green tea extract
+37-45,2,tidak,0,alpha arbutin + tranexamic acid + niacinamide
+25-36,3,ya,2,licorice extract + vitamin c + kojic acid
+37-45,2,tidak,0,tranexamic acid + vitamin c + niacinamide
+37-45,3,ya,1,vitamin c + hyaluronic acid + caffeine
+14-18,3,ya,4,green tea extract + azelaic acid + salicylic acid
+19-24,3,ya,1,caffeine + hyaluronic acid + niacinamide
+37-45,2,tidak,7,niacinamide + green tea extract + clay
+19-24,0,tidak,4,salicylic acid + azelaic acid + zinc pca
+37-45,1,tidak,3,centella asiatica + chamomile extract + green tea extract
+45+,3,ya,7,green tea extract + azelaic acid + salicylic acid
+14-18,2,tidak,1,vitamin c + licorice extract + aloe vera
+37-45,0,tidak,6,niacinamide + peptides + coenzyme q10
+19-24,1,tidak,4,zinc pca + azelaic acid + benzoyl peroxide
+37-45,2,tidak,6,coenzyme q10 + niacinamide + hyaluronic acid
+19-24,1,tidak,6,peptides + retinol + niacinamide
+25-36,2,tidak,2,niacinamide + kojic acid + licorice extract
+37-45,0,tidak,5,niacinamide + hyaluronic acid + green tea extract
+14-18,3,ya,6,niacinamide + hyaluronic acid
+19-24,2,tidak,5,hyaluronic acid + green tea extract + lactic acid
+45+,1,tidak,2,alpha arbutin + niacinamide + kojic acid
+37-45,2,tidak,4,azelaic acid + benzoyl peroxide + green tea extract
+45+,3,ya,2,niacinamide + kojic acid + licorice extract
+19-24,0,tidak,6,niacinamide + peptides + coenzyme q10
+14-18,3,ya,3,niacinamide + aloe vera + chamomile extract
+37-45,3,ya,4,green tea extract + salicylic acid + zinc pca
+19-24,0,tidak,4,azelaic acid + niacinamide + zinc pca
+37-45,0,tidak,1,caffeine + caffeine + hyaluronic acid
+37-45,2,tidak,5,vitamin c + green tea extract + hyaluronic acid
+37-45,2,tidak,6,coenzyme q10 + hyaluronic acid + retinol
+14-18,3,ya,7,clay + niacinamide + azelaic acid
+37-45,2,tidak,7,niacinamide + green tea extract + clay
+25-36,3,ya,6,coenzyme q10 + hyaluronic acid + niacinamide
+19-24,0,tidak,0,licorice extract + tranexamic acid + alpha arbutin
+25-36,2,tidak,5,niacinamide + hyaluronic acid + green tea extract
+25-36,1,tidak,1,caffeine + vitamin c + hyaluronic acid
+25-36,1,tidak,7,salicylic acid + niacinamide + azelaic acid
+14-18,0,tidak,4,niacinamide + salicylic acid + benzoyl peroxide
+37-45,0,tidak,5,vitamin c + lactic acid + hyaluronic acid
+45+,2,tidak,4,salicylic acid + green tea extract + benzoyl peroxide
+19-24,2,tidak,4,azelaic acid + salicylic acid + benzoyl peroxide
+37-45,1,tidak,6,niacinamide + retinol + hyaluronic acid
+37-45,0,tidak,4,salicylic acid + green tea extract + azelaic acid
+37-45,2,tidak,5,vitamin c + green tea extract + hyaluronic acid
+19-24,1,tidak,5,green tea extract + lactic acid + vitamin c
+19-24,1,tidak,1,vitamin c + hyaluronic acid + caffeine
+37-45,1,tidak,2,licorice extract + kojic acid + alpha arbutin
+19-24,1,tidak,3,centella asiatica + green tea extract + niacinamide
+25-36,0,tidak,0,vitamin c + tranexamic acid + niacinamide
+14-18,3,ya,7,green tea extract + salicylic acid + niacinamide
+37-45,0,tidak,6,niacinamide + retinol + hyaluronic acid
+37-45,2,tidak,5,vitamin c + green tea extract + hyaluronic acid
+19-24,3,ya,4,zinc pca + azelaic acid + green tea extract
+19-24,2,tidak,1,hyaluronic acid + niacinamide + licorice extract
+25-36,1,tidak,2,alpha arbutin + niacinamide + licorice extract
+19-24,3,ya,6,retinol + niacinamide + peptides
+19-24,2,tidak,1,hyaluronic acid + niacinamide + licorice extract
+19-24,0,tidak,4,niacinamide + benzoyl peroxide + azelaic acid
+45+,0,tidak,5,lactic acid + niacinamide + green tea extract
+37-45,2,tidak,3,niacinamide + green tea extract + chamomile extract
+37-45,0,tidak,7,clay + green tea extract + azelaic acid
+19-24,1,tidak,6,peptides + retinol + niacinamide
+14-18,3,ya,4,zinc pca + green tea extract + salicylic acid
+37-45,1,tidak,6,niacinamide + retinol + hyaluronic acid
+37-45,1,tidak,7,azelaic acid + salicylic acid + clay
+25-36,3,ya,3,centella asiatica + aloe vera + niacinamide
+19-24,2,tidak,1,vitamin c + niacinamide + hyaluronic acid
+19-24,3,ya,3,chamomile extract + niacinamide + green tea extract
+37-45,1,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+25-36,1,tidak,7,salicylic acid + niacinamide + azelaic acid
+25-36,3,ya,7,salicylic acid + azelaic acid + clay
+37-45,2,tidak,2,vitamin c + licorice extract + alpha arbutin
+45+,3,ya,0,vitamin c + niacinamide + tranexamic acid
+25-36,3,ya,3,centella asiatica + chamomile extract + aloe vera
+19-24,1,tidak,1,vitamin c + hyaluronic acid + caffeine
+45+,3,ya,6,peptides + niacinamide + retinol
+25-36,1,tidak,5,vitamin c + niacinamide + hyaluronic acid
+19-24,1,tidak,4,niacinamide + azelaic acid + salicylic acid
+25-36,3,ya,5,hyaluronic acid + vitamin c + lactic acid
+19-24,2,tidak,1,vitamin c + niacinamide + hyaluronic acid
+14-18,3,ya,4,niacinamide + zinc pca + benzoyl peroxide
+19-24,2,tidak,3,aloe vera + chamomile extract + niacinamide
+19-24,1,tidak,0,licorice extract + niacinamide + tranexamic acid
+14-18,3,ya,2,vitamin c + alpha arbutin + niacinamide
+37-45,1,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+19-24,3,ya,4,salicylic acid + zinc pca + azelaic acid
+19-24,3,ya,7,salicylic acid + azelaic acid + niacinamide
+37-45,2,tidak,3,niacinamide + green tea extract + chamomile extract
+37-45,1,tidak,3,centella asiatica + chamomile extract + green tea extract
+45+,0,tidak,3,centella asiatica + niacinamide + aloe vera
+14-18,3,ya,2,vitamin c + licorice extract + kojic acid
+14-18,2,tidak,1,licorice extract + hyaluronic acid + vitamin c
+19-24,2,tidak,1,vitamin c + niacinamide + hyaluronic acid
+45+,2,tidak,4,zinc pca + niacinamide + green tea extract
+45+,3,ya,2,niacinamide + kojic acid + alpha arbutin
+37-45,2,tidak,5,vitamin c + hyaluronic acid + lactic acid
+19-24,2,tidak,2,vitamin c + alpha arbutin + niacinamide
+25-36,2,tidak,5,niacinamide + hyaluronic acid + green tea extract
+37-45,1,tidak,0,vitamin c + licorice extract + tranexamic acid
+19-24,0,tidak,6,niacinamide + peptides + coenzyme q10
+37-45,3,ya,6,coenzyme q10 + hyaluronic acid + niacinamide
+19-24,3,ya,6,peptides + niacinamide + hyaluronic acid
+37-45,2,tidak,6,coenzyme q10 + niacinamide + hyaluronic acid
+45+,0,tidak,6,peptides + niacinamide + retinol
+25-36,1,tidak,4,zinc pca + azelaic acid + benzoyl peroxide
+14-18,2,tidak,1,vitamin c + licorice extract + aloe vera
+25-36,1,tidak,5,vitamin c + hyaluronic acid + niacinamide
+37-45,0,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+25-36,3,ya,2,vitamin c + niacinamide + alpha arbutin
+45+,2,tidak,0,alpha arbutin + tranexamic acid + licorice extract
+37-45,2,tidak,7,niacinamide + green tea extract + clay
+37-45,2,tidak,3,centella asiatica + chamomile extract + green tea extract
+14-18,2,tidak,1,licorice extract + hyaluronic acid + vitamin c
+25-36,3,ya,6,niacinamide + coenzyme q10 + retinol
+25-36,3,ya,0,niacinamide + vitamin c + alpha arbutin
+25-36,2,tidak,0,alpha arbutin + licorice extract + vitamin c
+37-45,3,ya,5,lactic acid + vitamin c + green tea extract
+25-36,2,tidak,4,benzoyl peroxide + zinc pca + niacinamide
+45+,2,tidak,7,green tea extract + clay + niacinamide
+37-45,0,tidak,4,green tea extract + salicylic acid + benzoyl peroxide
+19-24,0,tidak,0,licorice extract + niacinamide + alpha arbutin
+14-18,2,tidak,1,vitamin c + licorice extract + aloe vera
+19-24,0,tidak,4,benzoyl peroxide + zinc pca + niacinamide
+19-24,1,tidak,4,niacinamide + azelaic acid + zinc pca
+19-24,2,tidak,1,vitamin c + niacinamide + hyaluronic acid
+37-45,2,tidak,0,alpha arbutin + tranexamic acid + niacinamide
+25-36,3,ya,5,vitamin c + hyaluronic acid + lactic acid
+25-36,2,tidak,7,salicylic acid + green tea extract + clay
+37-45,2,tidak,2,vitamin c + kojic acid + alpha arbutin
+37-45,1,tidak,2,licorice extract + kojic acid + alpha arbutin
+14-18,3,ya,5,niacinamide + hyaluronic acid + vitamin c
+19-24,2,tidak,7,clay + green tea extract + niacinamide
+25-36,2,tidak,7,salicylic acid + green tea extract + clay
+37-45,0,tidak,1,caffeine + caffeine + hyaluronic acid
+37-45,3,ya,4,azelaic acid + green tea extract + zinc pca
+37-45,1,tidak,1,aloe vera + licorice extract + vitamin c
+37-45,0,tidak,7,salicylic acid + clay + azelaic acid
+14-18,3,ya,1,hyaluronic acid + vitamin c + licorice extract
+25-36,0,tidak,2,kojic acid + niacinamide + licorice extract
+25-36,0,tidak,1,niacinamide + aloe vera + vitamin c
+37-45,1,tidak,5,vitamin c + hyaluronic acid + lactic acid
+19-24,3,ya,4,azelaic acid + niacinamide + zinc pca
+25-36,1,tidak,1,caffeine + vitamin c + hyaluronic acid
+37-45,0,tidak,7,clay + green tea extract + azelaic acid
+37-45,2,tidak,4,benzoyl peroxide + salicylic acid + green tea extract
+37-45,1,tidak,4,azelaic acid + benzoyl peroxide + green tea extract
+25-36,1,tidak,3,chamomile extract + green tea extract + centella asiatica
+37-45,3,ya,0,niacinamide + licorice extract + vitamin c
+37-45,1,tidak,5,vitamin c + hyaluronic acid + lactic acid
+37-45,1,tidak,7,azelaic acid + salicylic acid + clay
+37-45,2,tidak,7,green tea extract + niacinamide + azelaic acid
+37-45,1,tidak,7,niacinamide + green tea extract + azelaic acid
+37-45,1,tidak,1,hyaluronic acid + vitamin c + caffeine
+37-45,0,tidak,0,alpha arbutin + niacinamide + vitamin c
+37-45,1,tidak,2,niacinamide + alpha arbutin + licorice extract
+19-24,3,ya,2,alpha arbutin + licorice extract + kojic acid
+14-18,3,ya,1,niacinamide + aloe vera + vitamin c
+37-45,2,tidak,5,vitamin c + hyaluronic acid + lactic acid
+25-36,3,ya,0,tranexamic acid + vitamin c + niacinamide
+37-45,1,tidak,3,chamomile extract + niacinamide + centella asiatica
+25-36,0,tidak,5,hyaluronic acid + niacinamide + green tea extract
+37-45,1,tidak,6,coenzyme q10 + retinol + hyaluronic acid
+45+,2,tidak,4,niacinamide + azelaic acid + green tea extract
+37-45,0,tidak,3,green tea extract + chamomile extract + niacinamide
+19-24,3,ya,3,niacinamide + chamomile extract + aloe vera
+19-24,1,tidak,7,clay + green tea extract + azelaic acid
+25-36,2,tidak,7,salicylic acid + niacinamide + green tea extract
+19-24,0,tidak,2,alpha arbutin + niacinamide + licorice extract
+25-36,3,ya,0,vitamin c + alpha arbutin + niacinamide
+14-18,3,ya,5,green tea extract + niacinamide + lactic acid
+37-45,0,tidak,6,niacinamide + peptides + coenzyme q10
+45+,0,tidak,0,vitamin c + niacinamide + tranexamic acid
+25-36,0,tidak,5,lactic acid + vitamin c + green tea extract
+14-18,3,ya,0,vitamin c + niacinamide + tranexamic acid
+14-18,3,ya,0,alpha arbutin + vitamin c + niacinamide
+45+,3,ya,3,niacinamide + green tea extract + chamomile extract
+19-24,2,tidak,2,alpha arbutin + kojic acid + licorice extract
+19-24,1,tidak,5,lactic acid + vitamin c + hyaluronic acid
+37-45,1,tidak,1,aloe vera + licorice extract + vitamin c
+19-24,0,tidak,7,green tea extract + niacinamide + azelaic acid
+37-45,1,tidak,7,niacinamide + green tea extract + azelaic acid
+37-45,0,tidak,2,alpha arbutin + vitamin c + licorice extract
+45+,0,tidak,2,licorice extract + alpha arbutin + vitamin c
+25-36,2,tidak,3,centella asiatica + aloe vera + green tea extract
+19-24,2,tidak,7,clay + green tea extract + niacinamide
+19-24,1,tidak,7,clay + green tea extract + azelaic acid
+14-18,3,ya,1,aloe vera + alpha arbutin + licorice extract
+19-24,2,tidak,0,niacinamide + tranexamic acid + licorice extract
+37-45,0,tidak,7,salicylic acid + clay + azelaic acid
+25-36,0,tidak,6,hyaluronic acid + niacinamide + coenzyme q10
+37-45,1,tidak,2,niacinamide + alpha arbutin + licorice extract
+37-45,1,tidak,2,licorice extract + kojic acid + alpha arbutin
+37-45,1,tidak,3,centella asiatica + chamomile extract + green tea extract
+25-36,3,ya,1,caffeine + vitamin c + hyaluronic acid
+14-18,1,tidak,4,green tea extract + salicylic acid + zinc pca
+37-45,0,tidak,2,kojic acid + licorice extract + vitamin c
+19-24,2,tidak,0,vitamin c + niacinamide + tranexamic acid
+45+,3,ya,0,licorice extract + vitamin c + tranexamic acid
+19-24,2,tidak,6,niacinamide + hyaluronic acid + coenzyme q10
+19-24,2,tidak,5,green tea extract + niacinamide + vitamin c
+37-45,2,tidak,2,vitamin c + licorice extract + alpha arbutin
+37-45,3,ya,2,licorice extract + vitamin c + alpha arbutin
+37-45,1,tidak,3,centella asiatica + chamomile extract + green tea extract
+19-24,3,ya,5,niacinamide + lactic acid + green tea extract
+25-36,0,tidak,3,aloe vera + centella asiatica + chamomile extract
+25-36,1,tidak,5,vitamin c + hyaluronic acid + niacinamide
+19-24,0,tidak,3,chamomile extract + green tea extract + centella asiatica
+19-24,0,tidak,5,lactic acid + green tea extract + niacinamide
+25-36,3,ya,5,vitamin c + lactic acid + hyaluronic acid
+45+,1,tidak,4,green tea extract + azelaic acid + niacinamide
+25-36,2,tidak,5,niacinamide + green tea extract + lactic acid
+25-36,1,tidak,1,caffeine + vitamin c + hyaluronic acid
+19-24,1,tidak,2,niacinamide + alpha arbutin + kojic acid
+37-45,0,tidak,0,alpha arbutin + niacinamide + vitamin c
+37-45,1,tidak,1,aloe vera + licorice extract + vitamin c
+37-45,2,tidak,0,tranexamic acid + vitamin c + niacinamide
+37-45,2,tidak,6,coenzyme q10 + hyaluronic acid + retinol
+25-36,3,ya,3,centella asiatica + aloe vera + niacinamide
+14-18,2,tidak,4,benzoyl peroxide + azelaic acid + green tea extract
+45+,3,ya,6,niacinamide + coenzyme q10 + retinol
+25-36,1,tidak,0,alpha arbutin + vitamin c + licorice extract
+19-24,0,tidak,7,clay + green tea extract + azelaic acid
+19-24,2,tidak,6,niacinamide + hyaluronic acid + coenzyme q10
+25-36,1,tidak,1,caffeine + vitamin c + hyaluronic acid
+25-36,1,tidak,7,azelaic acid + niacinamide + salicylic acid
+19-24,3,ya,0,alpha arbutin + tranexamic acid + vitamin c
+25-36,3,ya,3,aloe vera + niacinamide + centella asiatica
+37-45,0,tidak,1,caffeine + caffeine + hyaluronic acid
+37-45,2,tidak,6,coenzyme q10 + niacinamide + hyaluronic acid
+37-45,3,ya,1,aloe vera + licorice extract + alpha arbutin
+37-45,1,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+37-45,1,tidak,4,zinc pca + salicylic acid + azelaic acid
+37-45,1,tidak,5,vitamin c + hyaluronic acid + lactic acid
+19-24,0,tidak,0,licorice extract + tranexamic acid + alpha arbutin
+25-36,0,tidak,3,chamomile extract + aloe vera + niacinamide
+37-45,0,tidak,3,green tea extract + chamomile extract + niacinamide
+37-45,0,tidak,6,niacinamide + peptides + coenzyme q10
+37-45,0,tidak,3,niacinamide + green tea extract + chamomile extract
+19-24,3,ya,1,hyaluronic acid + caffeine + caffeine
+25-36,3,ya,4,green tea extract + benzoyl peroxide + niacinamide
+45+,1,tidak,0,alpha arbutin + tranexamic acid + vitamin c
+19-24,0,tidak,3,aloe vera + green tea extract + chamomile extract
+19-24,1,tidak,6,retinol + peptides + hyaluronic acid
+25-36,3,ya,2,licorice extract + niacinamide + kojic acid
+25-36,1,tidak,6,retinol + coenzyme q10 + peptides
+25-36,1,tidak,0,alpha arbutin + vitamin c + licorice extract
+45+,3,ya,3,niacinamide + centella asiatica + green tea extract
+37-45,0,tidak,2,kojic acid + licorice extract + vitamin c
+37-45,0,tidak,5,niacinamide + hyaluronic acid + green tea extract
+25-36,3,ya,7,azelaic acid + green tea extract + clay
+19-24,0,tidak,2,alpha arbutin + niacinamide + licorice extract
+37-45,0,tidak,6,niacinamide + peptides + coenzyme q10
+19-24,3,ya,7,clay + azelaic acid + salicylic acid
+37-45,0,tidak,7,salicylic acid + clay + azelaic acid
+14-18,3,ya,4,zinc pca + niacinamide + green tea extract
+37-45,2,tidak,7,green tea extract + niacinamide + azelaic acid
+25-36,1,tidak,3,green tea extract + chamomile extract + centella asiatica
+37-45,0,tidak,3,green tea extract + chamomile extract + niacinamide
+25-36,0,tidak,7,azelaic acid + green tea extract + niacinamide
+25-36,0,tidak,5,lactic acid + vitamin c + green tea extract
+25-36,3,ya,6,coenzyme q10 + hyaluronic acid + retinol
+19-24,0,tidak,7,clay + green tea extract + azelaic acid
+37-45,1,tidak,7,azelaic acid + salicylic acid + clay
+25-36,3,ya,0,vitamin c + alpha arbutin + tranexamic acid
+25-36,1,tidak,2,niacinamide + kojic acid + vitamin c
+37-45,1,tidak,1,aloe vera + licorice extract + vitamin c
+37-45,1,tidak,5,green tea extract + hyaluronic acid + vitamin c
+19-24,0,tidak,1,hyaluronic acid + licorice extract + niacinamide
+37-45,1,tidak,7,niacinamide + green tea extract + azelaic acid
+19-24,2,tidak,7,clay + green tea extract + salicylic acid
+37-45,1,tidak,0,vitamin c + licorice extract + tranexamic acid
+19-24,0,tidak,6,coenzyme q10 + niacinamide + hyaluronic acid
+25-36,1,tidak,6,peptides + niacinamide + hyaluronic acid
+19-24,3,ya,1,licorice extract + caffeine + hyaluronic acid
+19-24,0,tidak,5,lactic acid + green tea extract + niacinamide
+37-45,1,tidak,0,vitamin c + licorice extract + tranexamic acid
+37-45,0,tidak,3,niacinamide + green tea extract + chamomile extract
+45+,3,ya,2,niacinamide + alpha arbutin + licorice extract
+37-45,2,tidak,7,niacinamide + green tea extract + clay
+37-45,0,tidak,7,salicylic acid + clay + azelaic acid
+45+,0,tidak,4,salicylic acid + green tea extract + zinc pca
+19-24,1,tidak,0,licorice extract + niacinamide + tranexamic acid
+25-36,3,ya,2,niacinamide + licorice extract + kojic acid
+25-36,2,tidak,2,alpha arbutin + vitamin c + niacinamide
+45+,3,ya,5,niacinamide + hyaluronic acid + vitamin c
+19-24,2,tidak,4,benzoyl peroxide + salicylic acid + niacinamide
+19-24,0,tidak,2,licorice extract + niacinamide + kojic acid
+19-24,2,tidak,5,hyaluronic acid + green tea extract + lactic acid
+37-45,0,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+45+,1,tidak,4,niacinamide + benzoyl peroxide + zinc pca
+25-36,1,tidak,2,alpha arbutin + niacinamide + licorice extract
+37-45,2,tidak,0,tranexamic acid + vitamin c + niacinamide
+45+,2,tidak,2,vitamin c + niacinamide + kojic acid
+19-24,2,tidak,1,caffeine + hyaluronic acid + vitamin c
+45+,1,tidak,3,aloe vera + green tea extract + centella asiatica
+25-36,1,tidak,1,caffeine + vitamin c + hyaluronic acid
+19-24,3,ya,1,caffeine + licorice extract + hyaluronic acid
+37-45,3,ya,7,salicylic acid + niacinamide + azelaic acid
+37-45,1,tidak,6,niacinamide + retinol + hyaluronic acid
+45+,2,tidak,6,peptides + niacinamide + retinol
+19-24,2,tidak,3,green tea extract + centella asiatica + chamomile extract
+37-45,0,tidak,0,alpha arbutin + niacinamide + vitamin c
+37-45,3,ya,3,centella asiatica + aloe vera + niacinamide
+19-24,3,ya,0,vitamin c + niacinamide + licorice extract
+19-24,1,tidak,3,centella asiatica + green tea extract + aloe vera
+37-45,2,tidak,2,vitamin c + licorice extract + alpha arbutin
+19-24,3,ya,0,alpha arbutin + niacinamide + vitamin c
+37-45,1,tidak,5,green tea extract + hyaluronic acid + vitamin c
+37-45,0,tidak,2,kojic acid + licorice extract + vitamin c
+25-36,0,tidak,0,tranexamic acid + niacinamide + licorice extract
+25-36,3,ya,2,vitamin c + kojic acid + licorice extract
+37-45,2,tidak,0,alpha arbutin + tranexamic acid + niacinamide
+14-18,0,tidak,1,licorice extract + aloe vera + alpha arbutin
+25-36,3,ya,4,benzoyl peroxide + salicylic acid + green tea extract
+19-24,2,tidak,6,peptides + hyaluronic acid + niacinamide
+19-24,1,tidak,7,niacinamide + azelaic acid + salicylic acid
+45+,3,ya,3,centella asiatica + green tea extract + chamomile extract
+25-36,1,tidak,6,retinol + coenzyme q10 + peptides
+19-24,1,tidak,3,centella asiatica + green tea extract + aloe vera
+37-45,2,tidak,6,coenzyme q10 + hyaluronic acid + retinol
+37-45,0,tidak,3,niacinamide + green tea extract + chamomile extract
+45+,1,tidak,6,peptides + coenzyme q10 + hyaluronic acid
+25-36,2,tidak,4,green tea extract + zinc pca + salicylic acid
+37-45,2,tidak,3,niacinamide + green tea extract + chamomile extract
+37-45,2,tidak,2,vitamin c + licorice extract + alpha arbutin
+14-18,0,tidak,1,caffeine + hyaluronic acid + licorice extract
+37-45,0,tidak,5,niacinamide + hyaluronic acid + green tea extract
+45+,1,tidak,5,vitamin c + green tea extract + lactic acid
+45+,3,ya,4,benzoyl peroxide + salicylic acid + green tea extract
+14-18,2,tidak,1,aloe vera + vitamin c + alpha arbutin
+14-18,3,ya,1,niacinamide + aloe vera + vitamin c
+45+,1,tidak,7,azelaic acid + salicylic acid + clay
+14-18,0,tidak,1,caffeine + hyaluronic acid + licorice extract
+25-36,0,tidak,3,chamomile extract + aloe vera + niacinamide
+37-45,1,tidak,2,niacinamide + alpha arbutin + licorice extract
+19-24,3,ya,3,centella asiatica + chamomile extract + aloe vera
+37-45,1,tidak,1,aloe vera + licorice extract + vitamin c
+19-24,2,tidak,4,salicylic acid + niacinamide + azelaic acid
+37-45,1,tidak,1,hyaluronic acid + vitamin c + caffeine
+37-45,1,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+45+,3,ya,6,retinol + hyaluronic acid + niacinamide
+37-45,2,tidak,0,tranexamic acid + vitamin c + niacinamide
+37-45,0,tidak,5,niacinamide + hyaluronic acid + green tea extract
+14-18,3,ya,5,vitamin c + lactic acid + green tea extract
+14-18,2,tidak,4,green tea extract + niacinamide + salicylic acid
+25-36,0,tidak,4,niacinamide + green tea extract + salicylic acid
+25-36,2,tidak,0,niacinamide + vitamin c + tranexamic acid
+19-24,1,tidak,2,niacinamide + alpha arbutin + kojic acid
+19-24,2,tidak,2,vitamin c + alpha arbutin + niacinamide
+19-24,3,ya,5,hyaluronic acid + vitamin c + niacinamide
+19-24,3,ya,2,kojic acid + vitamin c + niacinamide
+19-24,1,tidak,6,retinol + peptides + hyaluronic acid
+25-36,0,tidak,2,vitamin c + niacinamide + kojic acid
+14-18,3,ya,3,chamomile extract + centella asiatica + aloe vera
+19-24,3,ya,6,coenzyme q10 + hyaluronic acid + retinol
+37-45,0,tidak,6,niacinamide + retinol + hyaluronic acid
+37-45,1,tidak,7,azelaic acid + salicylic acid + clay
+37-45,1,tidak,5,green tea extract + hyaluronic acid + vitamin c
+37-45,1,tidak,6,niacinamide + retinol + hyaluronic acid
+19-24,0,tidak,3,chamomile extract + green tea extract + centella asiatica
+25-36,3,ya,5,hyaluronic acid + niacinamide + vitamin c
+37-45,0,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+25-36,3,ya,7,salicylic acid + clay + azelaic acid
+19-24,3,ya,5,lactic acid + hyaluronic acid + green tea extract
+37-45,0,tidak,4,benzoyl peroxide + niacinamide + azelaic acid
+45+,0,tidak,7,green tea extract + salicylic acid + niacinamide
+19-24,0,tidak,1,hyaluronic acid + licorice extract + niacinamide
+19-24,1,tidak,5,green tea extract + lactic acid + vitamin c
+37-45,1,tidak,2,niacinamide + alpha arbutin + licorice extract
+19-24,2,tidak,2,alpha arbutin + kojic acid + licorice extract
+37-45,1,tidak,6,coenzyme q10 + retinol + hyaluronic acid
+37-45,1,tidak,4,niacinamide + benzoyl peroxide + zinc pca
+14-18,0,tidak,4,benzoyl peroxide + niacinamide + zinc pca
+25-36,0,tidak,1,niacinamide + aloe vera + vitamin c
+37-45,2,tidak,7,green tea extract + niacinamide + azelaic acid
+37-45,2,tidak,3,niacinamide + green tea extract + chamomile extract
+37-45,3,ya,1,hyaluronic acid + niacinamide + caffeine
+19-24,2,tidak,0,vitamin c + niacinamide + tranexamic acid
+19-24,3,ya,4,benzoyl peroxide + zinc pca + niacinamide
+14-18,3,ya,6,niacinamide + hyaluronic acid
+37-45,2,tidak,3,centella asiatica + chamomile extract + green tea extract
+45+,2,tidak,5,hyaluronic acid + niacinamide + vitamin c
+19-24,1,tidak,5,lactic acid + vitamin c + hyaluronic acid
+37-45,2,tidak,2,vitamin c + kojic acid + alpha arbutin
+19-24,0,tidak,1,hyaluronic acid + licorice extract + niacinamide
+45+,3,ya,0,niacinamide + alpha arbutin + tranexamic acid
+19-24,2,tidak,6,peptides + hyaluronic acid + niacinamide
+25-36,0,tidak,6,hyaluronic acid + niacinamide + coenzyme q10
+25-36,3,ya,6,hyaluronic acid + peptides + retinol
+37-45,2,tidak,3,centella asiatica + chamomile extract + green tea extract
+37-45,0,tidak,7,clay + green tea extract + azelaic acid
+14-18,0,tidak,1,licorice extract + aloe vera + alpha arbutin
+19-24,0,tidak,0,licorice extract + niacinamide + alpha arbutin
+19-24,2,tidak,0,niacinamide + tranexamic acid + licorice extract
+37-45,0,tidak,5,vitamin c + lactic acid + hyaluronic acid
+19-24,2,tidak,5,green tea extract + niacinamide + vitamin c
+14-18,3,ya,1,caffeine + niacinamide + hyaluronic acid
+25-36,0,tidak,2,vitamin c + niacinamide + kojic acid
+19-24,1,tidak,3,centella asiatica + green tea extract + niacinamide
+19-24,0,tidak,5,lactic acid + green tea extract + vitamin c
+45+,3,ya,7,salicylic acid + clay + azelaic acid
+25-36,1,tidak,0,alpha arbutin + licorice extract + vitamin c
+45+,0,tidak,4,niacinamide + azelaic acid + green tea extract
+14-18,3,ya,6,coenzyme q10 + hyaluronic acid + niacinamide
+37-45,0,tidak,5,vitamin c + lactic acid + hyaluronic acid
+25-36,0,tidak,0,vitamin c + tranexamic acid + niacinamide
+25-36,2,tidak,3,aloe vera + chamomile extract + niacinamide
+25-36,3,ya,0,vitamin c + tranexamic acid + niacinamide
+45+,2,tidak,3,chamomile extract + centella asiatica + green tea extract
+25-36,1,tidak,3,chamomile extract + green tea extract + centella asiatica
+14-18,1,tidak,4,niacinamide + benzoyl peroxide + green tea extract
+25-36,3,ya,7,green tea extract + clay + azelaic acid
+37-45,1,tidak,4,zinc pca + azelaic acid + benzoyl peroxide
+37-45,1,tidak,3,chamomile extract + niacinamide + centella asiatica
+19-24,2,tidak,3,green tea extract + centella asiatica + chamomile extract
+25-36,2,tidak,3,aloe vera + chamomile extract + niacinamide
+25-36,0,tidak,6,niacinamide + coenzyme q10 + retinol
+19-24,1,tidak,7,niacinamide + azelaic acid + salicylic acid
+37-45,0,tidak,0,vitamin c + tranexamic acid + alpha arbutin
+19-24,2,tidak,1,hyaluronic acid + niacinamide + licorice extract
+37-45,0,tidak,4,azelaic acid + zinc pca + salicylic acid
+19-24,1,tidak,2,licorice extract + alpha arbutin + niacinamide
+19-24,0,tidak,2,licorice extract + niacinamide + kojic acid
+25-36,3,ya,5,green tea extract + lactic acid + hyaluronic acid
+19-24,1,tidak,4,salicylic acid + zinc pca + green tea extract
+25-36,3,ya,1,aloe vera + niacinamide + alpha arbutin
+37-45,0,tidak,3,green tea extract + chamomile extract + niacinamide
+25-36,3,ya,3,green tea extract + aloe vera + niacinamide
+19-24,0,tidak,6,coenzyme q10 + niacinamide + hyaluronic acid
+37-45,0,tidak,1,caffeine + caffeine + hyaluronic acid
+45+,0,tidak,4,salicylic acid + benzoyl peroxide + green tea extract
+37-45,1,tidak,1,hyaluronic acid + vitamin c + caffeine
+19-24,1,tidak,0,alpha arbutin + tranexamic acid + niacinamide
+19-24,1,tidak,2,licorice extract + alpha arbutin + niacinamide
+25-36,0,tidak,7,green tea extract + niacinamide + salicylic acid
+25-36,2,tidak,6,retinol + coenzyme q10 + niacinamide
+14-18,3,ya,0,licorice extract + alpha arbutin + tranexamic acid
+37-45,2,tidak,5,vitamin c + hyaluronic acid + lactic acid
+25-36,3,ya,6,retinol + peptides + hyaluronic acid
+37-45,0,tidak,6,niacinamide + retinol + hyaluronic acid
+37-45,1,tidak,6,coenzyme q10 + retinol + hyaluronic acid
+25-36,3,ya,7,green tea extract + azelaic acid + clay
+19-24,1,tidak,0,alpha arbutin + tranexamic acid + niacinamide
+19-24,3,ya,7,azelaic acid + niacinamide + salicylic acid
+14-18,2,tidak,1,aloe vera + vitamin c + alpha arbutin
+45+,1,tidak,4,niacinamide + salicylic acid + green tea extract
+19-24,2,tidak,4,benzoyl peroxide + azelaic acid + green tea extract
+19-24,2,tidak,7,clay + green tea extract + salicylic acid
+37-45,0,tidak,2,alpha arbutin + vitamin c + licorice extract
+25-36,0,tidak,7,azelaic acid + green tea extract + niacinamide
+45+,3,ya,5,vitamin c + niacinamide + hyaluronic acid
+37-45,2,tidak,6,coenzyme q10 + hyaluronic acid + retinol

@@ -1,0 +1,16 @@
+services:
+  skinbalance_db:
+    image: postgres:16-alpine
+    container_name: skinbalance_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skinbalance
+      POSTGRES_PASSWORD: skinbalance_lokal
+      POSTGRES_DB: skinbalance
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - skinbalance_data:/var/lib/postgresql/data
+
+volumes:
+  skinbalance_data:

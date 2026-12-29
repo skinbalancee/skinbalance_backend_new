@@ -1,0 +1,19 @@
+{
+  "scan_id": "contoh-001",
+  "jenis_kulit": "berminyak",
+  "masalah": [
+    {
+      "label": "acne",
+      "skor": 0.87,
+      "tingkat": "sedang"
+    },
+    {
+      "label": "dark_spots",
+      "skor": 0.62
+    },
+    {
+      "label": "wrinkles",
+      "skor": 0.41
+    }
+  ]
+}

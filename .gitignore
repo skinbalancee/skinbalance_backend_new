@@ -1,0 +1,21 @@
+/dist
+/node_modules
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# rahasia dan data pengguna: jangan pernah di-commit
+.env
+/uploads
+
+/coverage
+.idea
+.vscode/*
+!.vscode/settings.json
+ml-service/.venv/ 
+.venv/ 
+node_modules/ 
+__pycache__/ 
+*.pyc 
+chatbot-service/.env
+.pytest_cache/
